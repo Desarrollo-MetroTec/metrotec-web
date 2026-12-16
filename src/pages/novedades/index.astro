@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Tarjeta from '../../components/Tarjeta.astro';
+import { novedadesPublicadas } from '../../lib/contenido';
+
+const todas = await novedadesPublicadas();
+---
+<Base title="Novedades" description="Novedades de Metrotec: soluciones TOTVS, gestión y tecnología para empresas.">
+  <section class="wrap top">
+    <p class="cap">Metrotec</p>
+    <h1>Novedades</h1>
+    {todas.length > 0 ? (
+      <div class="grid">
+        {todas.map((n) => <Tarjeta id={n.id} {...n.data} />)}
+      </div>
+    ) : (
+      <p class="vacio">Todavía no hay novedades publicadas.</p>
+    )}
+  </section>
+</Base>
+
+<style>
+  .top { padding-top: clamp(48px, 8vw, 96px); }
+  h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 300; margin-bottom: clamp(28px, 4vw, 48px); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 40px); }
+  .vacio { color: var(--mu); }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+</style>

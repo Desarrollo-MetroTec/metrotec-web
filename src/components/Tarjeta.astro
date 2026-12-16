@@ -1,0 +1,32 @@
+---
+import { fechaLarga, iso } from '../lib/contenido';
+
+interface Props {
+  id: string;
+  titulo: string;
+  fecha: Date;
+  resumen?: string | null;
+  imagen?: string | null;
+}
+const { id, titulo, fecha, resumen, imagen } = Astro.props;
+---
+<article class="tj">
+  <a href={`/novedades/${id}/`}>
+    <div class="im">{imagen ? <img src={imagen} alt="" loading="lazy" /> : <span aria-hidden="true">M</span>}</div>
+    <time datetime={iso(fecha)}>{fechaLarga(fecha)}</time>
+    <h3>{titulo}</h3>
+    {resumen && <p>{resumen}</p>}
+  </a>
+</article>
+
+<style>
+  .tj a { display: flex; flex-direction: column; gap: 8px; text-decoration: none; height: 100%; }
+  .im { aspect-ratio: 16 / 10; background: var(--soft); overflow: hidden; display: grid; place-items: center; margin-bottom: 8px; }
+  .im img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .im span { font-size: 56px; color: var(--ln); }
+  .tj a:hover .im img { transform: scale(1.03); }
+  .tj a:hover h3 { color: var(--ord); }
+  time { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--mu); }
+  h3 { font-size: 22px; font-weight: 500; transition: color .2s; }
+  p { margin: 0; color: var(--mu); font-size: 16px; line-height: 1.5; }
+</style>

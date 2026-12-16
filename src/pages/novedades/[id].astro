@@ -1,0 +1,40 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { novedadesPublicadas, fechaLarga, iso } from '../../lib/contenido';
+
+export async function getStaticPaths() {
+  const todas = await novedadesPublicadas();
+  return todas.map((n) => ({ params: { id: n.id }, props: { n } }));
+}
+
+const { n } = Astro.props;
+const { Content } = await render(n);
+const { titulo, fecha, resumen, imagen } = n.data;
+---
+<Base title={titulo} description={resumen ?? undefined}>
+  <article class="wrap nota">
+    <a class="lnk vol" href="/novedades/">← Novedades</a>
+    <time datetime={iso(fecha)}>{fechaLarga(fecha)}</time>
+    <h1>{titulo}</h1>
+    {imagen && <img class="ppal" src={imagen} alt="" />}
+    <div class="txt"><Content /></div>
+    <p class="cta">¿Querés saber más? <a class="lnk" href="/#contacto">Hablá con un consultor</a></p>
+  </article>
+</Base>
+
+<style>
+  .nota { max-width: 780px; padding-top: clamp(40px, 7vw, 88px); }
+  .vol { display: inline-block; margin-bottom: 28px; font-size: 15px; }
+  time { display: block; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--mu); }
+  h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 300; margin-top: 10px; }
+  .ppal { width: 100%; margin-top: 32px; }
+  .txt { margin-top: 32px; font-size: 18px; line-height: 1.7; }
+  .txt :global(p), .txt :global(ul), .txt :global(ol) { margin: 0 0 1.1em; }
+  .txt :global(h2) { font-size: 28px; margin: 1.6em 0 .6em; }
+  .txt :global(h3) { font-size: 22px; margin: 1.4em 0 .5em; }
+  .txt :global(li) { margin-bottom: .4em; }
+  .txt :global(img) { margin: 1.4em 0; }
+  .txt :global(a) { color: var(--ord); text-underline-offset: 3px; }
+  .cta { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--ln); }
+</style>

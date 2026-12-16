@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Tarjeta from '../components/Tarjeta.astro';
+import { novedadesPublicadas } from '../lib/contenido';
+
+const ultimas = (await novedadesPublicadas()).slice(0, 3);
+---
+<Base>
+  <section class="hero wrap">
+    <p class="cap">Partner de TOTVS · Córdoba</p>
+    <h1>Tecnologías innovadoras para una gestión empresarial eficiente</h1>
+    <div class="row">
+      <p>Implementamos, soportamos y desarrollamos a medida el sistema de gestión de tu empresa, con más de 15 años como partner de TOTVS.</p>
+      <a class="btn" href="#contacto">Hablar con un consultor</a>
+    </div>
+  </section>
+  <div class="ph wrap"><img src="https://www.metrotec.com.ar/img/1920x1080/00.jpg" alt="Oficina de Metrotec en Córdoba" /></div>
+
+  <section class="nov wrap" aria-labelledby="t-nov">
+    <div class="hdr">
+      <h2 id="t-nov">Novedades</h2>
+      <a class="lnk" href="/novedades/">Ver todas</a>
+    </div>
+    {ultimas.length > 0 ? (
+      <div class="grid">
+        {ultimas.map((n) => <Tarjeta id={n.id} {...n.data} />)}
+      </div>
+    ) : (
+      <p class="vacio">Todavía no hay novedades publicadas.</p>
+    )}
+  </section>
+
+  <section class="ct wrap" id="contacto" aria-labelledby="t-ct">
+    <h2 id="t-ct">Hablemos</h2>
+    <a class="mail" href="mailto:info@metrotec.com.ar">info@metrotec.com.ar</a>
+    <p>+54 351 244-8372 · José Roque Funes 1562, Córdoba ·
+      <a class="lnk" href="https://api.whatsapp.com/send?phone=5493512448372">Escribir por WhatsApp</a></p>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-top: clamp(48px, 9vw, 112px); }
+  h1 { font-size: clamp(36px, 6vw, 72px); font-weight: 300; max-width: 15ch; }
+  .row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; margin-top: 28px; }
+  .row p { max-width: 52ch; margin: 0; color: var(--mu); font-size: 18px; }
+  .ph { margin-top: clamp(32px, 5vw, 56px); }
+  .ph img { width: 100%; aspect-ratio: 16 / 6.5; object-fit: cover; }
+  .nov, .ct { margin-top: clamp(64px, 10vw, 128px); }
+  .hdr { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
+  h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 300; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); }
+  .vacio { color: var(--mu); }
+  .mail { display: inline-block; margin-top: 18px; font-size: clamp(24px, 4.5vw, 52px); font-weight: 300; text-decoration: none; overflow-wrap: anywhere; }
+  .mail:hover { color: var(--ord); }
+  .ct p { color: var(--mu); margin: 14px 0 0; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .btn { width: 100%; justify-content: center; } }
+</style>

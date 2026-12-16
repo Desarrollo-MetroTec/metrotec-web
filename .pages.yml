@@ -1,0 +1,97 @@
+# Panel de carga (Pages CMS, app.pagescms.org). Los campos coinciden con src/content.config.ts.
+media:
+  input: public/media
+  output: /media
+  categories: [image]
+  rename: safe
+  maxsize: 3MB
+
+content:
+  - name: novedades
+    label: Novedades
+    type: collection
+    path: src/content/novedades
+    filename: '{primary}.md'
+    create:
+      label: Nueva novedad
+    view:
+      primary: titulo
+      fields: [titulo, fecha, borrador]
+      sort: [fecha, titulo]
+      search: [titulo]
+      default:
+        sort: fecha
+        order: desc
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: fecha
+        label: Fecha
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: resumen
+        label: Resumen
+        type: text
+        description: Una o dos líneas. Se ve en la portada, en el listado y en Google.
+      - name: imagen
+        label: Imagen principal
+        type: image
+        description: Horizontal. Mejor si pesa menos de 500 KB.
+      - name: borrador
+        label: Borrador
+        type: boolean
+        default: false
+        description: Tildado, la novedad se guarda pero no aparece en el sitio.
+      - name: body
+        label: Texto
+        type: rich-text
+
+  - name: avisos
+    label: Avisos
+    type: collection
+    path: src/content/avisos
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}-aviso.md'
+    create:
+      label: Nuevo aviso
+    view:
+      primary: texto
+      fields: [texto, desde, hasta]
+      default:
+        sort: desde
+        order: desc
+    fields:
+      - name: texto
+        label: Texto del aviso
+        type: string
+        required: true
+        description: Una línea. Aparece en una banda oscura arriba de todas las páginas.
+      - name: enlace
+        label: Enlace (opcional)
+        type: string
+        description: A dónde lleva el aviso. Por ejemplo /novedades/ o una dirección completa https://...
+      - name: textoEnlace
+        label: Texto del enlace (opcional)
+        type: string
+        description: Si se deja vacío dice "Ver más".
+      - name: desde
+        label: Se muestra desde
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: hasta
+        label: Se muestra hasta (inclusive)
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+
+settings:
+  content:
+    merge: true
+  commit:
+    identity: user

@@ -1,0 +1,48 @@
+# Arma el sitio en cada cambio (por ejemplo, una novedad guardada en el panel) y una vez por dia,
+# para que los avisos venzan y empiecen solos. La subida al hosting queda apagada hasta que en
+# Settings > Secrets and variables > Actions se cargue la variable PUBLICAR = si y los secretos FTP_*.
+name: Publicar sitio
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * *'   # 03:00 en Cordoba
+  workflow_dispatch:
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      # Para revisar el resultado sin hosting: Actions > la ejecucion > Artifacts > sitio
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sitio
+          path: dist/
+          retention-days: 7
+
+      - name: Subir al hosting (FTP con TLS)
+        if: ${{ vars.PUBLICAR == 'si' }}
+        env:
+          FTP_SERVIDOR: ${{ secrets.FTP_SERVIDOR }}
+          FTP_USUARIO: ${{ secrets.FTP_USUARIO }}
+          FTP_CLAVE: ${{ secrets.FTP_CLAVE }}
+          FTP_CARPETA: ${{ secrets.FTP_CARPETA }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          lftp -u "$FTP_USUARIO","$FTP_CLAVE" "$FTP_SERVIDOR" -e "set ftp:ssl-force true; set ssl:verify-certificate yes; mirror -R --verbose dist/ $FTP_CARPETA; quit"

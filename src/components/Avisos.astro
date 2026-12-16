@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import { hoy, iso } from '../lib/contenido';
+
+const h = hoy();
+const avisos = (await getCollection('avisos'))
+  .map((a) => ({ ...a.data, d: iso(a.data.desde), hs: iso(a.data.hasta) }))
+  .filter((a) => a.hs >= h)
+  .sort((a, b) => a.d.localeCompare(b.d));
+const algunoVigente = avisos.some((a) => a.d <= h);
+---
+{avisos.length > 0 && (
+  <div class="avisos" role="region" aria-label="Avisos" hidden={!algunoVigente}>
+    {avisos.map((a) => (
+      <p class="aviso" data-desde={a.d} data-hasta={a.hs} hidden={a.d > h}>
+        <span>{a.texto}</span>
+        {a.enlace && <a href={a.enlace}>{a.textoEnlace || 'Ver más'}</a>}
+      </p>
+    ))}
+  </div>
+)}
+
+<script>
+  // El sitio se arma una vez por dia: esto corrige el aviso que vence o empieza entre armado y armado.
+  const hoy = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Argentina/Cordoba' }).format(new Date());
+  const caja = document.querySelector<HTMLElement>('.avisos');
+  if (caja) {
+    caja.querySelectorAll<HTMLElement>('.aviso').forEach((el) => {
+      el.hidden = !((el.dataset.desde ?? '') <= hoy && hoy <= (el.dataset.hasta ?? ''));
+    });
+    caja.hidden = !caja.querySelector('.aviso:not([hidden])');
+  }
+</script>
+
+<style>
+  .avisos { background: var(--ink); color: #fff; }
+  .aviso {
+    margin: 0 auto; max-width: var(--max); padding: 10px var(--pad);
+    display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline;
+    font-size: 15px; line-height: 1.45;
+  }
+  .aviso + .aviso { border-top: 1px solid rgb(255 255 255 / .12); }
+  .aviso a { color: #ffb27a; font-weight: 500; text-underline-offset: 3px; }
+  .aviso a:hover { color: #fff; }
+</style>

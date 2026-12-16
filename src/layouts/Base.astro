@@ -1,0 +1,93 @@
+---
+import Avisos from '../components/Avisos.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title,
+  description = 'Consultora de software de gestión en Córdoba, partner de TOTVS desde hace más de 15 años.',
+} = Astro.props;
+const fullTitle = title ? `${title} · Metrotec` : 'Metrotec · Partner de TOTVS en Córdoba';
+const path = Astro.url.pathname;
+const actual = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? 'page' : undefined;
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <div class="proto">Prototipo IM2-I199 · Astro + Pages CMS · no es el sitio final</div>
+    <Avisos />
+    <header class="hd">
+      <div class="wrap">
+        <a class="logo" href="/"><img src="https://www.metrotec.com.ar/img/logo-horizontal.png" alt="Metrotec, inicio" /></a>
+        <nav aria-label="Principal">
+          <a href="/" aria-current={actual('/')}>Inicio</a>
+          <a href="/novedades/" aria-current={actual('/novedades')}>Novedades</a>
+          <a href="/#contacto">Contacto</a>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer class="ft">
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} Metrotec · Partner de TOTVS · José Roque Funes 1562, Córdoba</span>
+        <nav aria-label="Pie">
+          <a href="mailto:info@metrotec.com.ar">info@metrotec.com.ar</a>
+          <a href="https://www.instagram.com/metrotecsa/">Instagram</a>
+          <a href="https://www.linkedin.com/company/metrotecsa/">LinkedIn</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --ink: #1c1d1f; --mu: #62676b; --ln: #e7e9eb; --or: #ff7a1f; --ord: #b04a08; --soft: #f5f6f7;
+    --max: 1160px; --pad: clamp(20px, 4vw, 40px);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 400 17px/1.6 Jost, system-ui, sans-serif; color: var(--ink); background: #fff; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { font-weight: 400; line-height: 1.15; letter-spacing: -.01em; margin: 0; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+  .skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: #fff; padding: 10px 14px; z-index: 10; }
+  .skip:focus { top: 12px; }
+  :focus-visible { outline: 2px solid var(--or); outline-offset: 3px; }
+  .proto { background: var(--soft); color: var(--mu); font-size: 13px; text-align: center; padding: 6px var(--pad); }
+  .hd { border-bottom: 1px solid var(--ln); }
+  .hd .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; }
+  .logo img { height: 34px; width: auto; }
+  .hd nav { display: flex; gap: clamp(14px, 3vw, 32px); }
+  .hd nav a, .ft nav a { text-decoration: none; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; padding: 12px 0; }
+  .hd nav a[aria-current='page'] { box-shadow: inset 0 -2px 0 var(--or); }
+  .hd nav a:hover { color: var(--ord); }
+  .cap { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--mu); margin: 0 0 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 1px solid var(--ink); text-decoration: none; font-weight: 500; transition: background .2s, color .2s, transform .1s; }
+  .btn:hover { background: var(--ink); color: #fff; }
+  .btn:active { transform: translateY(1px); }
+  .lnk { color: var(--ord); font-weight: 500; text-underline-offset: 4px; }
+  .ft { border-top: 1px solid var(--ln); margin-top: clamp(56px, 9vw, 112px); color: var(--mu); font-size: 14px; }
+  .ft .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 24px; padding-bottom: 24px; }
+  .ft nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  .ft nav a { text-transform: none; letter-spacing: 0; font-size: 14px; }
+  @media (max-width: 560px) {
+    .hd .wrap { flex-direction: column; align-items: flex-start; gap: 4px; padding-top: 14px; padding-bottom: 4px; }
+    .hd nav a { font-size: 13px; }
+  }
+</style>
