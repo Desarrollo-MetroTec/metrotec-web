@@ -1,8 +1,10 @@
 ---
-titulo: Control de asistencia remota con inteligencia artificial
+titulo: Control de asistencia remota con inteligencia artificial probando fran
 fecha: 2020-07-06
-resumen: Reconocimiento facial para registrar ingresos y egresos en el campo, en obras o donde no llega el reloj chequeador.
-imagen: https://www.metrotec.com.ar/img/noticias/ClockInRedes.png
+resumen: >-
+  Reconocimiento facial para registrar ingresos y egresos en el campo, en obras
+  o donde no llega el reloj chequeador.
+imagen: /media/clockinredes.png
 borrador: false
 ---
 ¿Debe controlar el ingreso y egreso de su personal en el campo, en obras, en puntos alejados del reloj chequeador convencional?
