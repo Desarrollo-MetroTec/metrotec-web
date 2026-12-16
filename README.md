@@ -41,6 +41,20 @@ En Claude Code está en `.claude/launch.json` como `metrotec-astro-im2-i199`.
 6. En GitHub > **Actions** > "Publicar sitio" se ve el armado (1 a 2 minutos). El resultado se descarga en
    **Artifacts > sitio**, o con `git pull` + `npm run dev` se ve en la PC.
 
+## Prueba con Vicky en Vercel (temporal)
+
+Vercel en plan gratuito (Hobby) no publica commits de colaboradores en repositorios **privados**: para la prueba
+el repositorio va **público** (no tiene nada secreto). Por eso `.pages.yml` usa `commit.identity: app` y los commits
+del panel no llevan el mail de quien edita.
+
+1. GitHub > `metrotec-web` > Settings > General > Danger Zone > Change visibility > Public.
+2. vercel.com > iniciar sesión con GitHub usando la cuenta **dueña del repositorio** (Desarrollo-MetroTec).
+3. Add New > Project > `metrotec-web` > Deploy (Vercel detecta Astro: `npm run build`, carpeta `dist`).
+4. Cada cambio guardado en Pages CMS se publica solo en la dirección `*.vercel.app` en 1 o 2 minutos.
+
+Al terminar la prueba: borrar el proyecto en Vercel y volver el repositorio a privado. Vercel Hobby es solo para
+uso no comercial: el sitio real va al hosting actual.
+
 ## Publicar en el hosting (cuando haya accesos)
 
 En el repositorio: Settings > Secrets and variables > Actions.

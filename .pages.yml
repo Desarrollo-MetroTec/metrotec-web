@@ -93,5 +93,6 @@ content:
 settings:
   content:
     merge: true
+  # app: los commits salen de Pages CMS, sin el mail de quien edita (el repo de prueba es publico).
   commit:
-    identity: user
+    identity: app
