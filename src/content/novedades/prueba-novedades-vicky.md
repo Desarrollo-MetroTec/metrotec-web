@@ -3,7 +3,7 @@ titulo: Prueba Novedades Vicky
 fecha: 2026-12-17
 resumen: Esta es una prueba de Novedades. Editada
 imagen: /media/agentes-de-ia-para-mayor-eficiencia.png
-borrador: true
+borrador: false
 ---
 Esta es una prueba de la edición de novedades
 
